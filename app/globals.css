@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
+/* 所有顏色都由這組變數控制；深色模式只需替換變數 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
+  --canvas: #f3f5f8;
+  --surface: #ffffff;
+  --raised: #eceff4;
+  --thumb: #ffffff; /* 分段按鈕的選中狀態 */
+  --line: #e1e5ec;
+  --ink: #0f1420;
+  --muted: #5a6476;
+  --series: #257de0;
+  --up: #d02b38;
+  --down: #0b7a50;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --canvas: #0a0d13;
+    --surface: #11151d;
+    --raised: #1b212c;
+    --thumb: #323b4b;
+    --line: #222936;
+    --ink: #e9ecf2;
+    --muted: #8f99ab;
+    --series: #338ced;
+    --up: #ff6b70;
+    --down: #35c489;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-thumb: var(--thumb);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-series: var(--series);
+  --color-up: var(--up); /* 台股慣例：紅漲 */
+  --color-down: var(--down); /* 綠跌 */
+  --font-sans:
+    var(--font-geist-sans), var(--font-noto-sans-tc), "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--series);
+    outline-offset: 2px;
+  }
 }
